@@ -1,5 +1,5 @@
 ---
-title: "What were the after-minus-before difference in mean relative toepad area on islands?"
+title: "Did Hurricanes favor lizards with larger toepad area?"
 author: "Wen Chen"
 date: today
 format:
@@ -58,7 +58,7 @@ library(tictoc)
 
 Route (menu, reproduce, or my own; for the menu, which question): Menu, Hurricane lizards
 
-Question, in one sentence: What were the after-minus-before difference in mean relative toepad area on islands?
+Question, in one sentence: Did Hurricanes favor lizards with larger toepad area relative to body size, on island Pine Cay and Water Cay?
 
 Prediction, written before any analysis, with a number if you can: I predict that mean relative toepad area increased after the hurricanes on both islands.
 
@@ -77,7 +77,7 @@ QUESTION (4 points), in one or two paragraphs:
 -->
 ```
 
-A biologist would want to know whether hurricanes favor lizards with larger toepads because toepads may help them cling to surfaces in strong winds. This can reveal how extreme weather affects with traits help animals survive and how populations respond to storms. It helps understand of evolutionary dynamics base on intense selective events. The data come from the lizard measurements described in [@donihue2018; @donihue2019data]. Each row represents one lizard, measured before or after the hurricanes on Pine Cay or Water Cay. Toapad area
+A biologist would want to know whether hurricanes favor lizards with larger toepads because toepads may help them cling to surfaces in strong winds.  This can reveal how extreme weather affects with traits help animals survive and how populations respond to storms. It helps understand of evolutionary dynamics base on intense selective events.  The data come from the lizard measurements described in [@donihue2018; @donihue2019data].  The data has 164 rows, and each row represents one lizard that identified by 'ID'.  'Hurricane' shows before or after the storm, 'Origin" shows which island, 'SVL' is the body size in millimeters, 'MeanToeArea' is mean toe area across three hind-foot pads in square millimeters. I used mean toe area divided by 'SVL' squared, with units of mm^2 / mm^2. 
 
 # Data
 
@@ -116,6 +116,7 @@ missing_values3
 
 analysis_table <- lizards |> 
   filter()
+
 
 ```
 
