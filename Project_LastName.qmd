@@ -95,24 +95,11 @@ table with the tidyverse.
 # Example for the hurricane lizards; use your own file name(s):
 # lizards <- read_csv("data/lizards.csv")
 lizards <- read_csv("data/lizards.csv")
+
 missing_values <- lizards |> 
-  summarise(across(everything(), ~sum(is.na(.x)))) |> 
-  pivot_longer(
-    cols = everything(),
-    names_to = "variable",
-    values_to = "n_missing"
-  ) |> 
-  filter(n_missing >0)
+  filter(if_any(c(ID, Hurricane, Origin, SVL, MeanToeArea), is.na)) |> 
+  select(ID, Hurricane, Origin, SVL, MeanToeArea)
 missing_values
-
-missing_values2 <- lizards |> 
-  filter(if_any(everything(), is.na))
-missing_values2
-
-missing_values3 <- lizards |> 
-  filter(if_any(c(Origin, Hurricane, SVL, MeanToeArea), is.na)) |> 
-  select(ID, Origin, Hurricane, SVL, MeanToeArea)
-missing_values3
 
 analysis_table <- lizards |> 
   filter()
