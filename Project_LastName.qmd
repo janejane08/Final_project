@@ -1,6 +1,6 @@
 ---
 title: "What were the after-minus-before difference in mean relative toepad area on islands?"
-author: ""
+author: "Wen Chen"
 date: today
 format:
   html:
@@ -10,6 +10,7 @@ format:
 bibliography: references.bib
 ---
 
+```{=html}
 <!--
 HOW TO USE THIS TEMPLATE
 
@@ -43,6 +44,7 @@ one pushed commit; put the link in the box below.
 
 The template contains no analysis code: every function and figure is yours.
 -->
+```
 
 ```{r}
 #| label: setup
@@ -51,20 +53,21 @@ library(tidyverse)
 library(tictoc)
 ```
 
-::: {.callout-note}
+::: callout-note
 ## My question
 
 Route (menu, reproduce, or my own; for the menu, which question): Menu, Hurricane lizards
 
 Question, in one sentence: What were the after-minus-before difference in mean relative toepad area on islands?
 
-Prediction, written before any analysis, with a number if you can: I predict that mean relative toepad area increased after the hurricanes on both islands. 
+Prediction, written before any analysis, with a number if you can: I predict that mean relative toepad area increased after the hurricanes on both islands.
 
-GitHub repository link:
+GitHub repository link: https://github.com/janejane08/Final_project
 :::
 
 # Question
 
+```{=html}
 <!--
 QUESTION (4 points), in one or two paragraphs:
 - Why would a biologist want to know the answer?
@@ -72,16 +75,20 @@ QUESTION (4 points), in one or two paragraphs:
   [@donihue2018; @donihue2019data].
 - What is one row, and what are the units of the variables you use?
 -->
-# A biologist would want to know whether hurricanes favor lizards with larger toepads because toepads may help them cling to surfaces in strong winds. This can reveal how extreme weather affects with traits help animals survive and how populations respond to storms. It helps understand of evolutionary dynamics base on intense selective events. The data come from the lizard measurements described in   [@donihue2018; @donihue2019data]. Each row represents one lizard, measured before or after the hurricanes on Pine Cay or Water Cay. Toapad area 
+```
 
+A biologist would want to know whether hurricanes favor lizards with larger toepads because toepads may help them cling to surfaces in strong winds. This can reveal how extreme weather affects with traits help animals survive and how populations respond to storms. It helps understand of evolutionary dynamics base on intense selective events. The data come from the lizard measurements described in [@donihue2018; @donihue2019data]. Each row represents one lizard, measured before or after the hurricanes on Pine Cay or Water Cay. Toapad area
 
 # Data
 
+
+```{=html}
 <!--
 DATA (4 points): read your file(s) from data/ with a relative path, check for
 missing values (say what you do with them and why), and build your analysis
 table with the tidyverse.
 -->
+```
 
 ```{r}
 #| label: data
@@ -112,11 +119,13 @@ analysis_table <- lizards |>
 
 ```
 
+```{=html}
 <!--
 FIGURES (4 points, shared with Figure 2 below): Figure 1 shows the data behind
 your question. Axis labels with units, a caption, and colors that work for
 color-blind readers. Refer to it in the text as @fig-data.
 -->
+```
 
 ```{r}
 #| label: fig-data
@@ -126,6 +135,7 @@ color-blind readers. Refer to it in the text as @fig-data.
 
 # Measurement
 
+```{=html}
 <!--
 MEASUREMENT (6 points):
 1. Choose the statistic that answers your question. For example, measure()
@@ -144,6 +154,7 @@ MEASUREMENT (6 points):
 4. In one or two sentences below, say why you chose this number and how it
    answers your question.
 -->
+```
 
 Why this number:
 
@@ -166,6 +177,7 @@ My hand check (how I got the expected value and how it compares with my function
 
 # Possible worlds
 
+```{=html}
 <!--
 POSSIBLE WORLDS (10 points):
 1. Before any code, write two or three sentences below: how you build your
@@ -180,6 +192,7 @@ POSSIBLE WORLDS (10 points):
    time.
 4. Show one world next to the real data before you trust them all.
 -->
+```
 
 How I build my worlds, and why:
 
@@ -193,10 +206,12 @@ How I build my worlds, and why:
 
 ```
 
+```{=html}
 <!--
 Figure 2: the simulated numbers with your observed number marked. Refer to it
 as @fig-worlds.
 -->
+```
 
 ```{r}
 #| label: fig-worlds
@@ -206,6 +221,7 @@ as @fig-worlds.
 
 # Answer
 
+```{=html}
 <!--
 ANSWER (4 points):
 - The answer to your question, with numbers from your possible worlds
@@ -215,6 +231,7 @@ ANSWER (4 points):
 - One limitation and one next step.
 At least 500 words for the whole report, and at least two figures.
 -->
+```
 
 ```{r}
 #| label: tbl-worlds

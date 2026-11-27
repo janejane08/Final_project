@@ -6,7 +6,7 @@
 
 <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
 
-<meta name="author" content>
+<meta name="author" content="Wen Chen">
 <meta name="dcterms.date" content="2026-11-25">
 
 <title>What were the after-minus-before difference in mean relative toepad area on islands?</title>
@@ -2232,7 +2232,6 @@ vertical-align: -.125em;
    
   <ul>
   <li><a href="#question" id="toc-question" class="nav-link active" data-scroll-target="#question">Question</a></li>
-  <li><a href="#a-biologist-would-want-to-know-whether-hurricanes-favor-lizards-with-larger-toepads-because-toepads-may-help-them-cling-to-surfaces-in-strong-winds.-this-can-reveal-how-extreme-weather-affects-with-traits-help-animals-survive-and-how-populations-respond-to-storms.-the-data-come-from-the-lizard-measurements-described-in-donihue2018." id="toc-a-biologist-would-want-to-know-whether-hurricanes-favor-lizards-with-larger-toepads-because-toepads-may-help-them-cling-to-surfaces-in-strong-winds.-this-can-reveal-how-extreme-weather-affects-with-traits-help-animals-survive-and-how-populations-respond-to-storms.-the-data-come-from-the-lizard-measurements-described-in-donihue2018." class="nav-link" data-scroll-target="#a-biologist-would-want-to-know-whether-hurricanes-favor-lizards-with-larger-toepads-because-toepads-may-help-them-cling-to-surfaces-in-strong-winds.-this-can-reveal-how-extreme-weather-affects-with-traits-help-animals-survive-and-how-populations-respond-to-storms.-the-data-come-from-the-lizard-measurements-described-in-donihue2018.">A biologist would want to know whether hurricanes favor lizards with larger toepads because toepads may help them cling to surfaces in strong winds. This can reveal how extreme weather affects with traits help animals survive and how populations respond to storms. The data come from the lizard measurements described in <span class="citation" data-cites="donihue2018">(<span class="nocase">Donihue et al.</span> 2018)</span>.</a></li>
   <li><a href="#data" id="toc-data" class="nav-link" data-scroll-target="#data">Data</a></li>
   <li><a href="#measurement" id="toc-measurement" class="nav-link" data-scroll-target="#measurement">Measurement</a></li>
   <li><a href="#possible-worlds" id="toc-possible-worlds" class="nav-link" data-scroll-target="#possible-worlds">Possible worlds</a></li>
@@ -2253,6 +2252,12 @@ vertical-align: -.125em;
 
 <div class="quarto-title-meta">
 
+    <div>
+    <div class="quarto-title-meta-heading">Author</div>
+    <div class="quarto-title-meta-contents">
+             <p>Wen Chen </p>
+          </div>
+  </div>
     
     <div>
     <div class="quarto-title-meta-heading">Published</div>
@@ -2322,7 +2327,7 @@ The template contains no analysis code: every function and figure is yours.
 <p>Route (menu, reproduce, or my own; for the menu, which question): Menu, Hurricane lizards</p>
 <p>Question, in one sentence: What were the after-minus-before difference in mean relative toepad area on islands?</p>
 <p>Prediction, written before any analysis, with a number if you can: I predict that mean relative toepad area increased after the hurricanes on both islands.</p>
-<p>GitHub repository link:</p>
+<p>GitHub repository link: https://github.com/janejane08/Final_project</p>
 </div>
 </div>
 <section id="question" class="level1">
@@ -2334,9 +2339,7 @@ QUESTION (4 points), in one or two paragraphs:
   [@donihue2018; @donihue2019data].
 - What is one row, and what are the units of the variables you use?
 -->
-</section>
-<section id="a-biologist-would-want-to-know-whether-hurricanes-favor-lizards-with-larger-toepads-because-toepads-may-help-them-cling-to-surfaces-in-strong-winds.-this-can-reveal-how-extreme-weather-affects-with-traits-help-animals-survive-and-how-populations-respond-to-storms.-the-data-come-from-the-lizard-measurements-described-in-donihue2018." class="level1">
-<h1>A biologist would want to know whether hurricanes favor lizards with larger toepads because toepads may help them cling to surfaces in strong winds. This can reveal how extreme weather affects with traits help animals survive and how populations respond to storms. The data come from the lizard measurements described in <span class="citation" data-cites="donihue2018">(<a href="#ref-donihue2018" role="doc-biblioref"><span class="nocase">Donihue et al.</span> 2018</a>)</span>.</h1>
+<p>A biologist would want to know whether hurricanes favor lizards with larger toepads because toepads may help them cling to surfaces in strong winds. This can reveal how extreme weather affects with traits help animals survive and how populations respond to storms. It helps understand of evolutionary dynamics base on intense selective events. The data come from the lizard measurements described in <span class="citation" data-cites="donihue2018 donihue2019data">(<a href="#ref-donihue2018" role="doc-biblioref"><span class="nocase">Donihue et al.</span> 2018</a>, <a href="#ref-donihue2019data" role="doc-biblioref">2019</a>)</span>. Each row represents one lizard, measured before or after the hurricanes on Pine Cay or Water Cay. Toapad area</p>
 </section>
 <section id="data" class="level1">
 <h1>Data</h1>
@@ -2349,7 +2352,93 @@ table with the tidyverse.
 <details open class="code-fold">
 <summary>Code</summary>
 <div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb2"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="co"># Example for the hurricane lizards; use your own file name(s):</span></span>
-<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># lizards &lt;- read_csv(&quot;data/lizards.csv&quot;)</span></span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a><span class="co"># lizards &lt;- read_csv(&quot;data/lizards.csv&quot;)</span></span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a>lizards <span class="ot">&lt;-</span> <span class="fu">read_csv</span>(<span class="st">&quot;data/lizards.csv&quot;</span>)</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stderr">
+<pre><code>Rows: 164 Columns: 26
+── Column specification ────────────────────────────────────────────────────────
+Delimiter: &quot;,&quot;
+chr  (4): ID, Hurricane, Origin, Sex
+dbl (22): SVL, Femur, Tibia, Metatarsal, LongestToe, Humerus, Radius, Metaca...
+
+ℹ Use `spec()` to retrieve the full column specification for this data.
+ℹ Specify the column types or set `show_col_types = FALSE` to quiet this message.</code></pre>
+</div>
+<details open class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb4"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb4-1"><a href="#cb4-1" aria-hidden="true" tabindex="-1"></a>missing_values <span class="ot">&lt;-</span> lizards <span class="sc">|&gt;</span> </span>
+<span id="cb4-2"><a href="#cb4-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">summarise</span>(<span class="fu">across</span>(<span class="fu">everything</span>(), <span class="sc">~</span><span class="fu">sum</span>(<span class="fu">is.na</span>(.x)))) <span class="sc">|&gt;</span> </span>
+<span id="cb4-3"><a href="#cb4-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">pivot_longer</span>(</span>
+<span id="cb4-4"><a href="#cb4-4" aria-hidden="true" tabindex="-1"></a>    <span class="at">cols =</span> <span class="fu">everything</span>(),</span>
+<span id="cb4-5"><a href="#cb4-5" aria-hidden="true" tabindex="-1"></a>    <span class="at">names_to =</span> <span class="st">&quot;variable&quot;</span>,</span>
+<span id="cb4-6"><a href="#cb4-6" aria-hidden="true" tabindex="-1"></a>    <span class="at">values_to =</span> <span class="st">&quot;n_missing&quot;</span></span>
+<span id="cb4-7"><a href="#cb4-7" aria-hidden="true" tabindex="-1"></a>  ) <span class="sc">|&gt;</span> </span>
+<span id="cb4-8"><a href="#cb4-8" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(n_missing <span class="sc">&gt;</span><span class="dv">0</span>)</span>
+<span id="cb4-9"><a href="#cb4-9" aria-hidden="true" tabindex="-1"></a>missing_values</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 13 × 2
+   variable       n_missing
+   &lt;chr&gt;              &lt;int&gt;
+ 1 FingerCount            1
+ 2 ToeCount               1
+ 3 FingerArea1            1
+ 4 FingerArea2            1
+ 5 FingerArea3            1
+ 6 ToeArea1               1
+ 7 ToeArea2               1
+ 8 ToeArea3               1
+ 9 MeanFingerArea         1
+10 MeanToeArea            1
+11 SumFingers            73
+12 SumToes               73
+13 MaxFingerForce        74</code></pre>
+</div>
+<details open class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb6"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a>missing_values2 <span class="ot">&lt;-</span> lizards <span class="sc">|&gt;</span> </span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">if_any</span>(<span class="fu">everything</span>(), is.na))</span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a>missing_values2</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 76 × 26
+   ID    Hurricane Origin  Sex     SVL Femur Tibia Metatarsal LongestToe Humerus
+   &lt;chr&gt; &lt;chr&gt;     &lt;chr&gt;   &lt;chr&gt; &lt;dbl&gt; &lt;dbl&gt; &lt;dbl&gt;      &lt;dbl&gt;      &lt;dbl&gt;   &lt;dbl&gt;
+ 1 568   After     Pine C… Male   54.2 13.0   12.8       8.1        7.59   10.1 
+ 2 588   After     Pine C… Male   47.4 10.3   11.6       7.73       6.66    8.5 
+ 3 626   After     Water … Male   48.5  9.61  11.9       7.83       6.79    8.6 
+ 4 629   After     Water … Male   56.3 12.5   13.2       8.52       7.92    9.73
+ 5 651   After     Water … Male   54.3 11.2   12.8       7.92       7.68   10.1 
+ 6 PC01  Before    Pine C… Male   61.2 15.4   14.9       9.23       8.91   11.1 
+ 7 PC02  Before    Pine C… Male   52.5 12.4   13.4       8.35       8.22   10.0 
+ 8 PC05  Before    Pine C… Fema…  44.9  9.68  10.3       7.01       6.86    7.42
+ 9 PC06  Before    Pine C… Male   57.9 12.9   14.1       9.31       9.41   12.2 
+10 PC07  Before    Pine C… Fema…  44.3 10.2   10.5       7.09       6.86    7.79
+# ℹ 66 more rows
+# ℹ 16 more variables: Radius &lt;dbl&gt;, Metacarpal &lt;dbl&gt;, LongestFinger &lt;dbl&gt;,
+#   FingerCount &lt;dbl&gt;, ToeCount &lt;dbl&gt;, FingerArea1 &lt;dbl&gt;, FingerArea2 &lt;dbl&gt;,
+#   FingerArea3 &lt;dbl&gt;, ToeArea1 &lt;dbl&gt;, ToeArea2 &lt;dbl&gt;, ToeArea3 &lt;dbl&gt;,
+#   MeanFingerArea &lt;dbl&gt;, MeanToeArea &lt;dbl&gt;, SumFingers &lt;dbl&gt;, SumToes &lt;dbl&gt;,
+#   MaxFingerForce &lt;dbl&gt;</code></pre>
+</div>
+<details open class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb8"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a>missing_values3 <span class="ot">&lt;-</span> lizards <span class="sc">|&gt;</span> </span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>(<span class="fu">if_any</span>(<span class="fu">c</span>(Origin, Hurricane, SVL, MeanToeArea), is.na)) <span class="sc">|&gt;</span> </span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="fu">select</span>(ID, Origin, Hurricane, SVL, MeanToeArea)</span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>missing_values3</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
+</details>
+<div class="cell-output cell-output-stdout">
+<pre><code># A tibble: 1 × 5
+  ID    Origin   Hurricane   SVL MeanToeArea
+  &lt;chr&gt; &lt;chr&gt;    &lt;chr&gt;     &lt;dbl&gt;       &lt;dbl&gt;
+1 588   Pine Cay After      47.4          NA</code></pre>
+</div>
+<details open class="code-fold">
+<summary>Code</summary>
+<div class="code-copy-outer-scaffold"><div class="sourceCode cell-code" id="cb10"><pre class="sourceCode r code-with-copy"><code class="sourceCode r"><span id="cb10-1"><a href="#cb10-1" aria-hidden="true" tabindex="-1"></a>analysis_table <span class="ot">&lt;-</span> lizards <span class="sc">|&gt;</span> </span>
+<span id="cb10-2"><a href="#cb10-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">filter</span>()</span></code></pre></div><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></div>
 </details>
 </div>
 <!--
@@ -2436,6 +2525,9 @@ Table 1: Replace with a caption for your results table.
 <div id="refs" class="references csl-bib-body hanging-indent" role="list">
 <div id="ref-donihue2018" class="csl-entry" role="listitem">
 <span class="nocase">Donihue, Colin M. et al.</span> 2018. <span>“Hurricane-Induced Selection on the Morphology of an Island Lizard.”</span> <em>Nature</em> 560: 88–91. <a href="https://doi.org/10.1038/s41586-018-0352-3">https://doi.org/10.1038/s41586-018-0352-3</a>.
+</div>
+<div id="ref-donihue2019data" class="csl-entry" role="listitem">
+<span class="nocase">Donihue, Colin M. et al.</span> 2019. <em>Data from: Hurricane-Induced Selection on the Morphology of an Island Lizard</em>. Dryad. <a href="https://doi.org/10.5061/dryad.2t41r64">https://doi.org/10.5061/dryad.2t41r64</a>.
 </div>
 </div>
 </section>
