@@ -156,12 +156,19 @@ figure_1 <- ggplot(plot_data, aes(x = Hurricane, y = mean_relative_toepad_area,
   labs(
     title = "Mean Relative Toepad Area Before and After the Hurricanes",
     x = "Hurricane period",
-    y = "Mean relative toepad area (mm^2 / mm^2)"
+    y = "Mean relative toepad area (mm^2 / mm^2)",
+    caption = "Bars show the mean for each period. A positive labeled difference means the after-hurricane mean was higher."
   )+
-  theme_minimal()
+  theme(
+    axis.text = element_text(size = 12),
+    axis.title = element_text(size = 14),
+    plot.title = element_text(size = 18),
+    plot.caption = element_text(size = 12)
+  )+
+  jtools::theme_nice()
 ggsave(filename = "Project_Chen.pdf",
        plot = figure_1, width = 12, height = 10, units = "in", device = cairo_pdf())
-ggsave(filename = "Project_Chen.pdf",
+ggsave(filename = "Project_Chen.png",
        plot = figure_1, width = 12, height = 10, units = "in", device = ragg::agg_png())
 figure_1 
 
@@ -190,18 +197,23 @@ MEASUREMENT (6 points):
 -->
 ```
 
-Why this number:
+Why this number: I calculate mean relative toepad area after the hurricanes on two islands that after minus before. Both positive means that lizards' relative toepad area become larger after the hurricanes. 
 
 ```{r}
 #| label: measure
-
+measure <- function(rows) {
+  mean(rows$relative_toepad_area[row$Hurricane == "After"], na.rm = TRUE) - 
+    mean(rows$relative_toepad_area[rows$Hurricane == "Before"], na.rm = TRUE)
+}
 ```
 
-My hand check (how I got the expected value and how it compares with my function's output):
-
+My hand check (how I got the expected value and how it compares with my function's output): the Before mean is (0.0009589238+0.0009117479)/2 = 0.0009353359, and the After mean is (0.001043995+0.001013640)/2 = 0.001028818. The expected difference is  0.001028818-0.0009353359 = 0.0000934821 mm^2 / mm^2 
 ```{r}
 #| label: measure-check
-
+hand_rows <- tibble(
+  Hurricane = c("Before", "Before", "After", "After"),
+  relative_toepad_area = c()
+)
 ```
 
 ```{r}
