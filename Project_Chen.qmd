@@ -127,9 +127,6 @@ analysis_table <- lizards |>
   
 knitr::kable(analysis_table)
 
-
-  
-
 ```
 
 ```{=html}
@@ -142,8 +139,31 @@ color-blind readers. Refer to it in the text as @fig-data.
 
 ```{r}
 #| label: fig-data
-#| fig-cap: "Replace with a caption that says what the figure shows."
+#| fig-cap: "Mean relative toepad area of lizards before and after the Hurricanes on Pine Cay and Water Cay."
+plot_data <- analysis_table |> 
+  pivot_longer(
+    cols = c(Before, After),
+    names_to = "Hurricane",
+    values_to = "mean_relative_toepad_area"
+  ) |> 
+  mutate(Hurricane = factor(Hurricane, levels = c("Before", "After")))
 
+figure_1 <- ggplot(plot_data, aes(x = Hurricane, y = mean_relative_toepad_area,
+                 fill = Hurricane))+
+  geom_col(width = 0.8) +
+  facet_wrap(~Island) +
+  scale_fill_manual(values = c("Before" = "#7B3294", "After" = "#0081A7"))+
+  labs(
+    title = "Mean Relative Toepad Area Before and After the Hurricanes",
+    x = "Hurricane period",
+    y = "Mean relative toepad area (mm^2 / mm^2)"
+  )+
+  theme_minimal()
+ggsave(filename = "Project_Chen.pdf",
+       plot = figure_1, width = 12, height = 10, units = "in", device = cairo_pdf())
+ggsave(filename = "Project_Chen.pdf",
+       plot = figure_1, width = 12, height = 10, units = "in", device = ragg::agg_png())
+figure_1 
 
 ```
 
