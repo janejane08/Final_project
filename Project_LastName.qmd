@@ -98,12 +98,37 @@ lizards <- read_csv("data/lizards.csv")
 
 missing_values <- lizards |> 
   filter(if_any(c(ID, Hurricane, Origin, SVL, MeanToeArea), is.na)) |> 
-  select(ID, Hurricane, Origin, SVL, MeanToeArea)
+  select(ID, Hurricane, Origin, SVL, MeanToeArea) |> 
+  knitr::kable()
 missing_values
 
-analysis_table <- lizards |> 
-  filter()
+# I try to find missing values from ID,  Hurricane, Origin, SVL, MeanToeArea, and only one  MeanToeArea is missing. 
+# I will keep the missing value as true in the calculation. 
 
+analysis_table <- lizards |> 
+  select(ID, Hurricane, Origin, SVL, MeanToeArea) |> 
+  drop_na(MeanToeArea) |> 
+  mutate(
+    relative_toepad_area = MeanToeArea / (SVL^2)
+  ) |> 
+  group_by(Origin, Hurricane) |> 
+  summarise(
+    mean_relative_toepad_area = mean(relative_toepad_area),
+    .groups = "drop"
+  ) |> 
+  pivot_wider(
+    names_from = Hurricane, 
+    values_from = mean_relative_toepad_area
+  ) |> 
+  mutate(after_minus_before = After - Before) |> 
+  select(
+    Island = Origin, Before, After, after_minus_before
+  )
+  
+knitr::kable(analysis_table)
+
+
+  
 
 ```
 
@@ -118,6 +143,7 @@ color-blind readers. Refer to it in the text as @fig-data.
 ```{r}
 #| label: fig-data
 #| fig-cap: "Replace with a caption that says what the figure shows."
+
 
 ```
 
