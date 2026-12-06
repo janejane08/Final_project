@@ -105,7 +105,7 @@ missing_values
 # I try to find missing values from ID,  Hurricane, Origin, SVL, MeanToeArea, and only one  MeanToeArea is missing. 
 # I will keep the missing value as true in the calculation. 
 
-analysis_table <- lizards |> 
+analysis_table_1 <- lizards |> 
   select(ID, Hurricane, Origin, SVL, MeanToeArea) |> 
   drop_na(MeanToeArea) |> 
   mutate(
@@ -115,7 +115,9 @@ analysis_table <- lizards |>
   summarise(
     mean_relative_toepad_area = mean(relative_toepad_area),
     .groups = "drop"
-  ) |> 
+  ) 
+
+analysis_table_2 <- analysis_table_1 |> 
   pivot_wider(
     names_from = Hurricane, 
     values_from = mean_relative_toepad_area
@@ -125,7 +127,8 @@ analysis_table <- lizards |>
     Island = Origin, Before, After, after_minus_before
   )
   
-knitr::kable(analysis_table)
+knitr::kable(analysis_table_1)
+knitr::kable(analysis_table_2)
 
 ```
 
@@ -140,19 +143,22 @@ color-blind readers. Refer to it in the text as @fig-data.
 ```{r}
 #| label: fig-data
 #| fig-cap: "Mean relative toepad area of lizards before and after the Hurricanes on Pine Cay and Water Cay."
-plot_data <- analysis_table |> 
+plot_data <- analysis_table_2 |> 
   pivot_longer(
     cols = c(Before, After),
     names_to = "Hurricane",
     values_to = "mean_relative_toepad_area"
   ) |> 
-  mutate(Hurricane = factor(Hurricane, levels = c("Before", "After")))
+  mutate(Hurricane = factor(Hurricane, levels = c("Before", "After"))) |> 
+  select(Island, Hurricane, mean_relative_toepad_area)
 
 figure_1 <- ggplot(plot_data, aes(x = Hurricane, y = mean_relative_toepad_area,
                  fill = Hurricane))+
   geom_col(width = 0.8) +
+  geom_text(aes(label = mean_relative_toepad_area), size = 5, vjust = -0.5)+
+  coord_cartesian(clip = 'off')+
   facet_wrap(~Island) +
-  scale_fill_manual(values = c("Before" = "#7B3294", "After" = "#0081A7"))+
+  scale_fill_manual(values = c("Before" = "orange", "After" = "skyblue"))+
   labs(
     title = "Mean Relative Toepad Area Before and After the Hurricanes",
     x = "Hurricane period",
@@ -201,25 +207,46 @@ Why this number: I calculate mean relative toepad area after the hurricanes on t
 
 ```{r}
 #| label: measure
-measure <- function(rows) {
-  mean(rows$relative_toepad_area[row$Hurricane == "After"], na.rm = TRUE) - 
-    mean(rows$relative_toepad_area[rows$Hurricane == "Before"], na.rm = TRUE)
-}
+# Input: individual lizard rows from one island
+# Output: mean after minus mean Before relative toepad area (mm^2 / mm^2)
+area_diff <- function(d) {
+    mean(d$relative_toepad_area[d$Hurricane == "After"], na.rm = TRUE) -
+      mean(d$relative_toepad_area[d$Hurricane == "Before"], na.rm = TRUE)
+  }
 ```
-
-My hand check (how I got the expected value and how it compares with my function's output): the Before mean is (0.0009589238+0.0009117479)/2 = 0.0009353359, and the After mean is (0.001043995+0.001013640)/2 = 0.001028818. The expected difference is  0.001028818-0.0009353359 = 0.0000934821 mm^2 / mm^2 
+My hand check (how I got the expected value and how it compares with my function's output): the Before mean is (2+3)/2 = 2.5, and the After mean is (4+5)/2 = 4.5, The expected difference is 4.5-2.5 = 2
 ```{r}
 #| label: measure-check
-hand_rows <- tibble(
-  Hurricane = c("Before", "Before", "After", "After"),
-  relative_toepad_area = c()
+hand_check <- tibble(
+  Hurricane = c("Before", "Before", "After", "After"), 
+  relative_toepad_area = c(2, 3, 4, 5)
+)
+expected_difference <- mean(c(4,5)) - mean(c(2,3))
+function_output <- area_diff(hand_check)
+
+knitr::kable(
+  tibble(expected_difference, function_output)
 )
 ```
+
 
 ```{r}
 #| label: observed
 
+lizard_measurements <- lizards |> 
+  select(ID, Hurricane, Origin, SVL, MeanToeArea) |> 
+  drop_na(MeanToeArea) |> 
+  mutate(
+    relative_toepad_area = MeanToeArea / (SVL^2)) |> 
+  select(Origin, Hurricane, relative_toepad_area)
+
+area_observed <- lizard_measurements |> 
+  nest(data = -Origin) |> 
+  mutate(after_minus_before = map_vec(data, area_diff))
+
 ```
+
+
 
 # Possible worlds
 
@@ -240,15 +267,56 @@ POSSIBLE WORLDS (10 points):
 -->
 ```
 
-How I build my worlds, and why:
+How I build my worlds, and why: "how much could my number move? the middle 95% of the resampled differences runs 5.106904e-05 to	0.0001341668. 
 
 ```{r}
 #| label: worlds
+# resample lizards with replacement within before/after groups 
+make_world <- function(d) {
+  d |> 
+    group_by(Hurricane) |> 
+    slice_sample(prop = 1, replace = TRUE) |> 
+    ungroup()
+}
+
+set.seed(1000)
+
+tic()
+
+worlds <- lizard_measurements |> 
+  nest(data = -Origin) |> 
+  expand_grid(randomization = 1:2000) |> 
+  mutate(sample = map(data, make_world)) |> 
+  mutate(difference = map_vec(sample, area_diff))
+
+toc()
+
+worlds
+
+
+
+
+
+
+
+
 
 ```
+ 
+
+
 
 ```{r}
 #| label: one-world
+
+real_data <- area_observed$data[[1]]
+
+
+one_world <- make_world(real_data)
+
+
+
+
 
 ```
 
@@ -261,11 +329,44 @@ as @fig-worlds.
 
 ```{r}
 #| label: fig-worlds
-#| fig-cap: "Replace with a caption that says what the figure shows."
+#| fig-cap: "Bootstrap distributions of after-minus-before differences in relative toepad area for each origin. vertical lines mark the observed differences "
+
+
+
+
+ggplot(worlds, aes(x = difference, fill = Origin)) +
+  geom_histogram(bins = 30, color = "white") +
+  geom_vline(
+    data = area_observed,
+    aes(xintercept = after_minus_before),
+    color = "black",
+    linewidth = 1.2
+  ) +
+  facet_wrap(~ Origin) +
+  scale_fill_manual(
+    values = c("Pine Cay" = "orange",
+               "Water Cay" = "skyblue")
+  ) +
+  labs(
+    x = "Difference in mean relative toepad area (After - Before)",
+    y = "Count"
+  ) +
+  theme_minimal()
+
+
+
+
+
+
 
 ```
 
 # Answer
+
+As shown in @tbl-worlds, the 95% bootstrap confidence interval for the difference in mean relative toepad area was 0.0000265 to 0.0001417 for Pine Cay and 0.0000459 to 0.0001565 for Water Cay. Both intervals were entirely above zero, suggesting that the positive differences were robust to sampling uncertainty. These results support the hypothesis that hurricanes favored lizards with larger relative toepad areas on both islands.
+
+
+
 
 ```{=html}
 <!--
@@ -281,7 +382,15 @@ At least 500 words for the whole report, and at least two figures.
 
 ```{r}
 #| label: tbl-worlds
-#| tbl-cap: "Replace with a caption for your results table."
+#| tbl-cap: "Summary of bootstrap differences in mean relative toepad area for each island."
+
+worlds |> 
+  group_by(Origin) |> 
+  summarise(
+    lower = quantile(difference, 0.025),
+    upper = quantile(difference, 0.975)
+  ) |> 
+  knitr::kable(digits = 7)
 
 ```
 
