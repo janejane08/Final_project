@@ -1,5 +1,5 @@
 ---
-title: "Did Hurricanes favor lizards with larger toepad area?"
+title: "Did hurricanes shift lizard relative toepad areas on Pine Cay and Water Cay, and could chance alone produce it?"
 author: "Wen Chen"
 date: today
 format:
@@ -56,17 +56,16 @@ library(tictoc)
 ::: callout-note
 ## My question
 
-Route (menu, reproduce, or my own; for the menu, which question): Menu, Hurricane lizards
+Route (menu, reproduce, or my own; for the menu, which question): Menu, Hurricane Lizards
 
-Question, in one sentence: Did Hurricanes favor lizards with larger toepad area relative to body size, on island Pine Cay and Water Cay?
+Question, in one sentence: Did hurricanes shift lizard relative toepad areas on Pine Cay and Water Cay, and could chance alone produce it?
 
-Prediction, written before any analysis, with a number if you can: I predict that mean relative toepad area increased after the hurricanes on both islands.
+Prediction, written before any analysis, with a number if you can:  I predict that lizards' relative toepad area will be larger after the hurricanes on both Pine Cay and Water Cay, and that chance alone could not produce the observed shift.
 
 GitHub repository link: https://github.com/janejane08/Final_project
 :::
 
 # Question
-
 ```{=html}
 <!--
 QUESTION (4 points), in one or two paragraphs:
@@ -77,7 +76,9 @@ QUESTION (4 points), in one or two paragraphs:
 -->
 ```
 
-A biologist would want to know whether hurricanes favor lizards with larger toepads because toepads may help them cling to surfaces in strong winds.  This can reveal how extreme weather affects with traits help animals survive and how populations respond to storms. It helps understand of evolutionary dynamics base on intense selective events.  The data come from the lizard measurements described in [@donihue2018; @donihue2019data].  The data has 164 rows, and each row represents one lizard that identified by 'ID'.  'Hurricane' shows before or after the storm, 'Origin" shows which island, 'SVL' is the body size in millimeters, 'MeanToeArea' is mean toe area across three hind-foot pads in square millimeters. I used mean toe area divided by 'SVL' squared, with units of mm^2 / mm^2. 
+A biologist would want to know whether hurricanes favor lizards with larger relative toepad area because toepads may help them cling to surfaces in strong storms. This can help understand how extreme weather affects which traits help animals survive and how populations respond to storms. It also help understand evolutionary dynamics under intense selective events. The data come from the lizards described in [@donihue2018; @donihue2019data]. 
+
+The data have 164 rows, and each row represents a single lizard, identified by ID. Each row records the lizard's sex, snout-vent length (SVL) in millimeters, and toepad area in square millimeters. The variables I use are Hurricane, Origin, snout-vent length (SVL) in millimeters, and toepad area in square millimeters. The relative toepad area is calculated as toepad area divided by SVL squared, so its units are mm^2 / mm^2. The data were collected from two islands, Pine Cay and Water Cay, before and after hurricanes, allowing for comparison of relative toepad areas across time and location.
 
 # Data
 
@@ -95,40 +96,23 @@ table with the tidyverse.
 # Example for the hurricane lizards; use your own file name(s):
 # lizards <- read_csv("data/lizards.csv")
 lizards <- read_csv("data/lizards.csv")
-
 missing_values <- lizards |> 
   filter(if_any(c(ID, Hurricane, Origin, SVL, MeanToeArea), is.na)) |> 
   select(ID, Hurricane, Origin, SVL, MeanToeArea) |> 
   knitr::kable()
-missing_values
+missing_values 
+# Only one row has a missing value: MeanToeArea is missing for one lizard. 
+# I remove this row with drop_na(), because relative toepad area cannot be calculated without MeanToeArea. 
 
-# I try to find missing values from ID,  Hurricane, Origin, SVL, MeanToeArea, and only one  MeanToeArea is missing. 
-# I will keep the missing value as true in the calculation. 
-
-analysis_table_1 <- lizards |> 
-  select(ID, Hurricane, Origin, SVL, MeanToeArea) |> 
-  drop_na(MeanToeArea) |> 
-  mutate(
-    relative_toepad_area = MeanToeArea / (SVL^2)
-  ) |> 
-  group_by(Origin, Hurricane) |> 
-  summarise(
-    mean_relative_toepad_area = mean(relative_toepad_area),
-    .groups = "drop"
-  ) 
-
-analysis_table_2 <- analysis_table_1 |> 
-  pivot_wider(
-    names_from = Hurricane, 
-    values_from = mean_relative_toepad_area
-  ) |> 
-  mutate(after_minus_before = After - Before) |> 
-  select(
-    Island = Origin, Before, After, after_minus_before
-  )
-  
-knitr::kable(analysis_table_1)
-knitr::kable(analysis_table_2)
+analysis_table <- lizards |>
+  drop_na(MeanToeArea) |>
+  mutate(RelativeToeArea = MeanToeArea / (SVL^2),
+         Hurricane = factor(Hurricane, levels = c("Before", "After"))) |>
+  select(ID, Hurricane, Origin, RelativeToeArea) |> 
+  group_by(Origin, Hurricane) |>
+  summarise(MeanRelativeToeArea = mean(RelativeToeArea), .groups = "drop") |> 
+  arrange(Origin, Hurricane)
+knitr::kable(analysis_table)
 
 ```
 
@@ -143,40 +127,28 @@ color-blind readers. Refer to it in the text as @fig-data.
 ```{r}
 #| label: fig-data
 #| fig-cap: "Mean relative toepad area of lizards before and after the Hurricanes on Pine Cay and Water Cay."
-plot_data <- analysis_table_2 |> 
-  pivot_longer(
-    cols = c(Before, After),
-    names_to = "Hurricane",
-    values_to = "mean_relative_toepad_area"
-  ) |> 
-  mutate(Hurricane = factor(Hurricane, levels = c("Before", "After"))) |> 
-  select(Island, Hurricane, mean_relative_toepad_area)
-
-figure_1 <- ggplot(plot_data, aes(x = Hurricane, y = mean_relative_toepad_area,
-                 fill = Hurricane))+
-  geom_col(width = 0.8) +
-  geom_text(aes(label = mean_relative_toepad_area), size = 5, vjust = -0.5)+
-  coord_cartesian(clip = 'off')+
-  facet_wrap(~Island) +
-  scale_fill_manual(values = c("Before" = "orange", "After" = "skyblue"))+
+fig_data <- ggplot(analysis_table, aes(x = Hurricane, y = MeanRelativeToeArea, fill = Hurricane)) +
+  geom_col(width = 0.8)+
+  geom_text(aes(label = signif(MeanRelativeToeArea, 3)), size = 5, vjust = -0.5) +
+  coord_cartesian(ylim = c(0.0008, 0.00108))+
+  facet_wrap(~Origin) +
+  scale_fill_manual(values = c("Before" = "orange", "After" = "deepskyblue")) +
   labs(
-    title = "Mean Relative Toepad Area Before and After the Hurricanes",
-    x = "Hurricane period",
-    y = "Mean relative toepad area (mm^2 / mm^2)",
-    caption = "Bars show the mean for each period. A positive labeled difference means the after-hurricane mean was higher."
+    x = "Hurricane",
+    y = "Mean Relative Toe Area (mm²/mm²)",
+    title = "Mean Relative Toe Area of Lizards on Pine Cay and Water Cay Before and After Hurricanes"
   )+
   theme(
     axis.text = element_text(size = 12),
     axis.title = element_text(size = 14),
-    plot.title = element_text(size = 18),
-    plot.caption = element_text(size = 12)
-  )+
-  jtools::theme_nice()
-ggsave(filename = "Project_Chen.pdf",
-       plot = figure_1, width = 12, height = 10, units = "in", device = cairo_pdf())
-ggsave(filename = "Project_Chen.png",
-       plot = figure_1, width = 12, height = 10, units = "in", device = ragg::agg_png())
-figure_1 
+    plot.title = element_text(size = 16, face = "bold"),)+
+   theme_minimal()
+
+fig_data
+ggsave(filename = "Project_Chen1.pdf",
+       plot = fig_data, width = 12, height = 10, units = "in", device = cairo_pdf)
+ggsave(filename = "Project_Chen1.png",
+       plot = fig_data, width = 12, height = 10, units = "in", device = ragg::agg_png)
 
 ```
 
@@ -203,46 +175,47 @@ MEASUREMENT (6 points):
 -->
 ```
 
-Why this number: I calculate mean relative toepad area after the hurricanes on two islands that after minus before. Both positive means that lizards' relative toepad area become larger after the hurricanes. 
+Why this number: I calculated the difference in mean relative toepad area (after the hurricanes minus before) separately for each island, because my question asks whether relative toepad area shifted after the hurricanes. A positive difference means that lizards had larger relative toepad area after the hurricanes, and its magnitude indicates how much larger it was. A negative difference means that lizards had smaller relative toepad area after the hurricanes, and its magnitude indicates how much smaller it was.
 
 ```{r}
 #| label: measure
-# Input: individual lizard rows from one island
-# Output: mean after minus mean Before relative toepad area (mm^2 / mm^2)
-area_diff <- function(d) {
-    mean(d$relative_toepad_area[d$Hurricane == "After"], na.rm = TRUE) -
-      mean(d$relative_toepad_area[d$Hurricane == "Before"], na.rm = TRUE)
-  }
+# Input: a data frame of individual lizards from one island, with the columns Hurricane and RelativeToeArea (mm^2 / mm^2)
+# Output: the difference in mean relative toepad area between After and Before hurricanes (mm^2 / mm^2)
+measure <- function(d) {
+  mean(d$RelativeToeArea[d$Hurricane == "After"]) - mean(d$RelativeToeArea[d$Hurricane == "Before"])
+}
 ```
-My hand check (how I got the expected value and how it compares with my function's output): the Before mean is (2+3)/2 = 2.5, and the After mean is (4+5)/2 = 4.5, The expected difference is 4.5-2.5 = 2
+
+
+My hand check (how I got the expected value and how it compares with my function's output): I made a small example with four lizards. The Before values are 2 and 3, so the Before mean is (2 + 3) / 2 = 2.5. The After values are 4 and 5, so the After mean is (4 + 5) / 2 = 4.5. The expected difference is 4.5 - 2.5 = 2. My function returned the same value of 2 when I ran it. 
+
+
 ```{r}
 #| label: measure-check
-hand_check <- tibble(
-  Hurricane = c("Before", "Before", "After", "After"), 
-  relative_toepad_area = c(2, 3, 4, 5)
+measure_check <- tibble(
+  Hurricane = c("Before", "Before", "After", "After"),
+  RelativeToeArea = c(2, 3, 4, 5)
 )
 expected_difference <- mean(c(4,5)) - mean(c(2,3))
-function_output <- area_diff(hand_check)
-
+function_output <- measure(measure_check)
 knitr::kable(
-  tibble(expected_difference, function_output)
-)
+  tibble(expected_difference, function_output))
 ```
 
 
 ```{r}
 #| label: observed
 
-lizard_measurements <- lizards |> 
-  select(ID, Hurricane, Origin, SVL, MeanToeArea) |> 
-  drop_na(MeanToeArea) |> 
-  mutate(
-    relative_toepad_area = MeanToeArea / (SVL^2)) |> 
-  select(Origin, Hurricane, relative_toepad_area)
+lizard_measurements <- lizards |>
+  drop_na(MeanToeArea) |>
+  mutate(RelativeToeArea = MeanToeArea / (SVL^2)) |>
+  select(Origin, Hurricane, RelativeToeArea)
 
-area_observed <- lizard_measurements |> 
+observed <- lizard_measurements |> 
   nest(data = -Origin) |> 
-  mutate(after_minus_before = map_vec(data, area_diff))
+  mutate(after_minus_before = map_vec(data, measure)) |> 
+  select(Origin, after_minus_before)
+knitr::kable(observed)
 
 ```
 
@@ -267,39 +240,26 @@ POSSIBLE WORLDS (10 points):
 -->
 ```
 
-How I build my worlds, and why: "how much could my number move? the middle 95% of the resampled differences runs 5.106904e-05 to	0.0001341668. 
+How I build my worlds, and why: My question asks could chance alone produce the shift in relative toepad area, so I use a shuffle that gives a p-value. I shuffle the Before and After labels among the lizards while keeping each lizard's relative toepad area and the group sizes fixed. I shuffle within each island separately, because the lizards on both islands were measured separately and the islands differ in relative toepad area, so each world keeps the same structure as the real data. 
+
+
+
 
 ```{r}
 #| label: worlds
-# resample lizards with replacement within before/after groups 
 make_world <- function(d) {
-  d |> 
-    group_by(Hurricane) |> 
-    slice_sample(prop = 1, replace = TRUE) |> 
-    ungroup()
+  d |> mutate(Hurricane = sample(Hurricane))
 }
 
 set.seed(1000)
 
 tic()
-
 worlds <- lizard_measurements |> 
   nest(data = -Origin) |> 
   expand_grid(randomization = 1:2000) |> 
   mutate(sample = map(data, make_world)) |> 
-  mutate(difference = map_vec(sample, area_diff))
-
+  mutate(difference = map_vec(sample, measure))
 toc()
-
-worlds
-
-
-
-
-
-
-
-
 
 ```
  
@@ -309,10 +269,16 @@ worlds
 ```{r}
 #| label: one-world
 
-real_data <- area_observed$data[[1]]
-
+real_data <- lizard_measurements |> 
+  filter(Origin == "Pine Cay")
 
 one_world <- make_world(real_data)
+
+tibble(
+  data = c("Real data", "One shuffled world"),
+  difference = format(signif(c(measure(real_data), measure(one_world)), 3), scientific = FALSE)
+  )|> 
+  knitr::kable()
 
 
 
@@ -329,29 +295,34 @@ as @fig-worlds.
 
 ```{r}
 #| label: fig-worlds
-#| fig-cap: "Bootstrap distributions of after-minus-before differences in relative toepad area for each origin. vertical lines mark the observed differences "
+#| fig-cap: "Possible worlds for the relative toepad area shift. Each histogram shows the after-minus-before difference in mean relative toepad area (mm^2 /mm^2) in 2000 worlds per island where the Before and After labels were shuffled within the island. The vertical line marks the observed difference."
 
-
-
-
-ggplot(worlds, aes(x = difference, fill = Origin)) +
-  geom_histogram(bins = 30, color = "white") +
+fig_worlds <- ggplot(worlds, aes(x = difference, fill = Origin))+
+  geom_histogram(bins = 30, color = "white")+
   geom_vline(
-    data = area_observed,
+    data = observed, 
     aes(xintercept = after_minus_before),
-    color = "black",
-    linewidth = 1.2
-  ) +
-  facet_wrap(~ Origin) +
+    color = "purple",
+    linewidth = 0.5
+  )+
+  facet_wrap(~Origin)+
   scale_fill_manual(
-    values = c("Pine Cay" = "orange",
-               "Water Cay" = "skyblue")
-  ) +
+    values = c("Pine Cay" = "orange", "Water Cay" = "deepskyblue")
+  )+
   labs(
-    x = "Difference in mean relative toepad area (After - Before)",
-    y = "Count"
-  ) +
+    x = "Difference in mean relative toepad area, After - Before (mm²/mm²)",
+    y = "Number of worlds",
+    title = "Could chance produce the toepad shift? Shuffled worlds vs. the observed difference"
+     )+
+  scale_x_continuous(labels = scales::label_number(accuracy = 0.00001))+
   theme_minimal()
+
+fig_worlds
+
+ggsave(filename = "Project_Chen2.pdf",
+       plot = fig_worlds, width = 12, height = 10, units = "in", device = cairo_pdf)
+ggsave(filename = "Project_Chen2.png",
+       plot = fig_worlds, width = 12, height = 10, units = "in", device = ragg::agg_png)
 
 
 
@@ -362,11 +333,6 @@ ggplot(worlds, aes(x = difference, fill = Origin)) +
 ```
 
 # Answer
-
-As shown in @tbl-worlds, the 95% bootstrap confidence interval for the difference in mean relative toepad area was 0.0000265 to 0.0001417 for Pine Cay and 0.0000459 to 0.0001565 for Water Cay. Both intervals were entirely above zero, suggesting that the positive differences were robust to sampling uncertainty. These results support the hypothesis that hurricanes favored lizards with larger relative toepad areas on both islands.
-
-
-
 
 ```{=html}
 <!--
@@ -380,17 +346,30 @@ At least 500 words for the whole report, and at least two figures.
 -->
 ```
 
+The observed mean relative toepad area was greater after the hurricanes on both islands. On Pine Cay, the mean relative toepad area increased from 0.000959 mm²/mm² before the hurricanes to 0.00104 mm²/mm² after the hurricanes, resulting in an after-minus-before difference of approximately 0.0000851 mm²/mm². On Water Cay, the mean relative toepad area increased from 0.000912 mm²/mm² before the hurricanes to 0.00101 mm²/mm² after the hurricanes, resulting in an after-minus-before difference of approximately 0.000102 mm²/mm² (@fig-data). In 2000 shuffled worlds, the p-values were about 0.004 for Pine Cay and 0.001 for Water Cay(@tbl-worlds). The two p-values tell us how each observed shift would be if the Before and After labels had no link to toepad area. On Pine Cay, the p-value of about 0.004 means that roughly 4 in 1000 shuffled worlds produced a difference at least as large as the observed difference. On Water Cay, the p-value of about 0.001 means that roughly 1 in 1000 shuffled worlds produced a difference at least as large as the observed difference. The distributions generated by the simulations, along with the observed differences, are presented in @fig-worlds. These two p-values are far below the common 0.05 cutoff, which means the chance alone is very unlikely to produce a shift this large on either island. 
+
+I predict that lizards' relative toepad area will be larger after the hurricanes on both Pine Cay and Water Cay, and that chance alone could not produce the observed shift. The results support my prediction that relative toepad area would increase after the hurricanes on both islands, by about 0.0000851 mm²/mm² on Pine Cay and 0.000912 mm²/mm² on Water Cay. The positive differences indicate an increase between the two sampling periods. The shuffle test evaluates whether differences of this size would be expected if the Before and After labels were not associated with toepad area. According to the two low p-values, the chance alone is very unlikely to produce a shift so overall all resutls support my prediction. 
+
+
+One limitation is the small sample size and the fact that I did not account for sex. Each group has only under 100 lizards, so the size of the shift is not estimated very precisely. Males also have larger relative toepad area than females, so if the Before and After groups have different numbers of males and females, some of the difference could from who was sampled and not from the hurricanes. Splitting the lizards by sex would make the groups even smaller, so a larger sample would be needed to separate the effects of the hurricanes from the effect of sex. 
+
+One next step would be to collect more data on lizards from both islands, including sex, and to analyze the relative toepad area separately for males and females. This would help determine whether the observed shift in relative toepad area is consistent across sexes or if it is primarily driven by one sex. Additionally, examining other traits that may have been affected by the hurricanes could provide a more comprehensive understanding of how extreme weather events influence lizard populations and their adaptive traits.  
+
+
+
+
+
+
 ```{r}
 #| label: tbl-worlds
-#| tbl-cap: "Summary of bootstrap differences in mean relative toepad area for each island."
+#| tbl-cap: "Observed after-minus-before difference in mean relative toepad area (mm^2 / mm^2), the differences in the 2000 shuffled worlds, and the p-value, for each island"
 
-worlds |> 
+tbl_worlds <- worlds |> 
   group_by(Origin) |> 
   summarise(
-    lower = quantile(difference, 0.025),
-    upper = quantile(difference, 0.975)
-  ) |> 
-  knitr::kable(digits = 7)
+    observed_difference = measure(data[[1]]),
+    p_value = (1 + sum(difference >= observed_difference)) / (n() + 1),)
+knitr::kable(tbl_worlds)
 
 ```
 
